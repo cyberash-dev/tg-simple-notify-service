@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  tg-notify-service:
+    build: .
+    container_name: tg-simple-notify-service
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - API_PORT=3000
+      - BOT_TOKEN=${BOT_TOKEN}
+      - ADMIN_TELEGRAM_ID=${ADMIN_TELEGRAM_ID}
+      - TOKEN_LIFETIME_MS=${TOKEN_LIFETIME_MS:-86400000}
+      - SQLITE_DB_PATH=${SQLITE_DB_PATH:-/app/data/tokens.db}
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    networks:
+      - tg-notify-network
+    healthcheck:
+      test: ["CMD", "sh", "-c", "pm2 ping tg-notify-service || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  tg-notify-network:
+    driver: bridge

@@ -1,0 +1,30 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "NodeNext",
+		"lib": ["ESNext"],
+		"outDir": "./dist",
+		"rootDir": "./src",
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"moduleResolution": "NodeNext",
+		"resolveJsonModule": true,
+		"declaration": true,
+		"declarationMap": true,
+		"sourceMap": true,
+		"noImplicitAny": true,
+		"isolatedModules": true,
+		"baseUrl": "./src",
+		"paths": {
+			"@domain/*": ["domain/*"],
+			"@application/*": ["application/*"],
+			"@adapters/*": ["adapters/*"],
+			"@infrastructure/*": ["infrastructure/*"],
+			"@shared/*": ["types/*"]
+		}
+	},
+	"include": ["src/**/*"],
+	"exclude": ["node_modules", "dist", "tests", "coverage"]
+}
