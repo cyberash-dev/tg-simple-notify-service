@@ -1,3 +1,5 @@
+import "module-alias/register";
+
 import { appConfig } from "./config";
 import { TelegramNotifyService } from "./TelegramNotifyService";
 

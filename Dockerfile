@@ -25,9 +25,6 @@ COPY --from=builder /app/dist ./dist
 
 COPY ecosystem.config.js ./
 
-RUN mkdir -p /app/logs /app/data
-
-RUN chown -R nodeuser:nodejs /app
 USER nodeuser
 
 EXPOSE 3000

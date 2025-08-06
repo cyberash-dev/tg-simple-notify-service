@@ -1,8 +1,23 @@
 version: '3.8'
 
 services:
+  init-permissions:
+    image: alpine
+    command: |
+      sh -c "
+        mkdir -p /app/data /app/logs
+        chown -R 1001:1001 /app/data /app/logs
+        chmod -R 755 /app/data /app/logs
+      "
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    user: root
+
   tg-notify-service:
     build: .
+    depends_on:
+      - init-permissions
     container_name: tg-simple-notify-service
     restart: unless-stopped
     ports:
