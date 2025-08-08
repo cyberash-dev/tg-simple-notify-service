@@ -1,6 +1,6 @@
 import type { NotificationChannel } from "@domain/Notification/entities/NotificationChannel";
-import { type TokenService, TokenStatus } from "@domain/Token/services/TokenService";
-import type { HttpReply, HttpRequest, HttpServer } from "../HttpServer";
+import { TokenStatus, type TokenVendingMachine } from "@tg-tokens-vending-machine/core";
+import type { HttpReply, HttpRequest, HttpServer } from "./HttpServer";
 
 type SendNotificationBody = {
 	chatId: string;
@@ -9,7 +9,7 @@ type SendNotificationBody = {
 
 export class ApiController<T> {
 	constructor(
-		private readonly tokenService: TokenService,
+		private readonly tokensService: TokenVendingMachine,
 		private readonly notificationChannel: NotificationChannel<T>,
 		private readonly server: HttpServer,
 	) {
@@ -27,7 +27,7 @@ export class ApiController<T> {
 		const token = authorization.substring(7);
 
 		try {
-			const status = await this.tokenService.validateToken(token);
+			const status = await this.tokensService.tokenStatus(token);
 
 			if (status === TokenStatus.NOT_FOUND) {
 				reply.code(401).send({ error: "Invalid token" });

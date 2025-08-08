@@ -34,6 +34,7 @@ services:
       - ./data:/app/data
     networks:
       - tg-notify-network
+      - internal-local-network
     healthcheck:
       test: ["CMD", "sh", "-c", "pm2 ping tg-notify-service || exit 1"]
       interval: 30s
@@ -44,3 +45,5 @@ services:
 networks:
   tg-notify-network:
     driver: bridge
+  internal-local-network:
+    external: true

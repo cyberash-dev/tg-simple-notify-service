@@ -28,24 +28,23 @@
 		"@shared": "dist/types"
 	},
 	"dependencies": {
-		"better-sqlite3": "12.2.0",
 		"commander": "14.0.0",
 		"module-alias": "2.2.3",
 		"dotenv": "16.3.1",
 		"fastify": "4.24.3",
 		"pm2": "5.3.0",
 		"telegraf": "4.16.3",
-		"uuid": "9.0.1"
+		"@tg-tokens-vending-machine/core": "0.0.1",
+		"@tg-tokens-vending-machine/sqlite-tokens-repository": "0.0.1",
+		"@tg-tokens-vending-machine/telegraf-bot-adapter": "0.0.1"
 	},
 	"devDependencies": {
-		"@types/better-sqlite3": "7.6.13",
 		"@types/commander": "2.12.5",
-		"@types/jest": "30.0.0",
+		"@types/jest": "29.5.12",
 		"@types/node": "20.8.0",
-		"@types/uuid": "9.0.6",
-		"jest": "30.0.5",
-		"ts-jest": "29.4.1",
+		"jest": "29.7.0",
+		"ts-jest": "29.1.2",
 		"tsx": "4.6.0",
-		"typescript": "5.2.2"
+		"typescript": "5.4.5"
 	}
 }

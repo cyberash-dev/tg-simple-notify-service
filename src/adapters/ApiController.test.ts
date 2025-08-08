@@ -1,12 +1,16 @@
 import { FakeNotificationChannel } from "@domain/Notification/entities/NotificationChannel";
-import type { Token } from "../../domain/Token/entities/Token";
-import { TokenService } from "../../domain/Token/services/TokenService";
-import { FakeTokenRepository } from "../../domain/Token/services/TokensRepository";
-import type { Config } from "../../types/Config";
-import { FakeHttpServer } from "../HttpServer";
+import type { Config } from "@shared/Config";
+import {
+	FakeAllowedUsers,
+	FakeTelegramBot,
+	FakeTokensRepository,
+	type Token,
+	TokenVendingMachine,
+} from "@tg-tokens-vending-machine/core";
 import { ApiController } from "./ApiController";
+import { FakeHttpServer } from "./HttpServer";
 
-class ExtendedFakeTokenRepository extends FakeTokenRepository {
+class ExtendedFakeTokenRepository extends FakeTokensRepository {
 	private shouldThrowError = false;
 	private errorMessage = "";
 
@@ -32,7 +36,7 @@ class ExtendedFakeTokenRepository extends FakeTokenRepository {
 describe("ApiController", () => {
 	let _controller: ApiController<string>;
 	let fakeHttpServer: FakeHttpServer;
-	let tokenService: TokenService;
+	let tokensService: TokenVendingMachine;
 	let fakeTokenRepository: ExtendedFakeTokenRepository;
 	let fakeNotificationSending: FakeNotificationChannel;
 	let config: Config;
@@ -51,7 +55,10 @@ describe("ApiController", () => {
 
 		fakeHttpServer = new FakeHttpServer();
 		fakeTokenRepository = new ExtendedFakeTokenRepository();
-		tokenService = new TokenService(fakeTokenRepository);
+		const fakeTelegramBot = new FakeTelegramBot();
+		const allowedUsers = new FakeAllowedUsers();
+		allowedUsers.addUser(123456789);
+		tokensService = new TokenVendingMachine(fakeTelegramBot, allowedUsers, fakeTokenRepository);
 		fakeNotificationSending = new FakeNotificationChannel();
 
 		const validToken: Token = {
@@ -59,6 +66,7 @@ describe("ApiController", () => {
 			token: VALID_TOKEN,
 			createdAt: Date.now() - 1800000,
 			lifeTimeMs: 3600000,
+			ownerId: "123456789",
 		};
 
 		const expiredToken: Token = {
@@ -66,12 +74,13 @@ describe("ApiController", () => {
 			token: EXPIRED_TOKEN,
 			createdAt: Date.now() - 7200000,
 			lifeTimeMs: 3600000,
+			ownerId: "123456789",
 		};
 
 		fakeTokenRepository.setToken(validToken);
 		fakeTokenRepository.setToken(expiredToken);
 
-		_controller = new ApiController(tokenService, fakeNotificationSending, fakeHttpServer);
+		_controller = new ApiController(tokensService, fakeNotificationSending, fakeHttpServer);
 	});
 
 	afterEach(() => {
